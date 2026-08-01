@@ -9,8 +9,10 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     # --- Database ---
-    # Example: postgresql://user:password@localhost:5432/aivoa_complaints
-    database_url: str = "postgresql://postgres:postgres@localhost:5432/aivoa_complaints"
+    # Defaults to a local SQLite file for zero-install local dev.
+    # For Postgres, set DATABASE_URL in .env, e.g.:
+    # postgresql://user:password@localhost:5432/aivoa_complaints
+    database_url: str = "sqlite:///./aivoa_complaints.db"
 
     # --- Groq / LLM ---
     groq_api_key: str = ""

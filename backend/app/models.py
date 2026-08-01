@@ -5,7 +5,6 @@ from datetime import datetime
 from sqlalchemy import (
     Column, String, Text, DateTime, ForeignKey, Enum, Float, Boolean, Integer
 )
-from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 
 from app.database import Base
@@ -39,7 +38,7 @@ class RiskLevel(str, enum.Enum):
 class Complaint(Base):
     __tablename__ = "complaints"
 
-    id = Column(UUID(as_uuid=False), primary_key=True, default=gen_uuid)
+    id = Column(String(36), primary_key=True, default=gen_uuid)
     complaint_number = Column(String, unique=True, index=True)
 
     # Core fields shown on the "Log Customer Complaint" form
@@ -78,7 +77,7 @@ class CAPAAction(Base):
     """Corrective and Preventive Action items linked to a complaint."""
     __tablename__ = "capa_actions"
 
-    id = Column(UUID(as_uuid=False), primary_key=True, default=gen_uuid)
+    id = Column(String(36), primary_key=True, default=gen_uuid)
     complaint_id = Column(String, ForeignKey("complaints.id"))
     action_type = Column(String)   # "corrective" | "preventive"
     description = Column(Text)
