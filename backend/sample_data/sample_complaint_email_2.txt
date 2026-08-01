@@ -1,0 +1,24 @@
+From: qa@wellnessforward-hospital.org
+Subject: Packaging defect - Amoxicillin Capsules 250mg
+
+Dear Sir/Madam,
+
+We received a complaint from our inpatient pharmacy regarding a batch of Amoxicillin
+Capsules 250mg (Batch: AMX-2026-1102) supplied last week.
+
+Customer: Wellness Forward Hospital
+Product: Amoxicillin Capsules 250mg
+Batch Number: AMX-2026-1102
+Issue: Several blister strips within the secondary carton had torn foil backing,
+exposing capsules to ambient air. No capsules were missing, but 3 out of 10 strips
+in the carton were affected.
+
+No adverse events have been reported in patients so far since the affected strips
+were caught during dispensing checks and were not administered.
+
+Please advise on corrective steps and let us know if this is an isolated packaging
+line issue or something broader.
+
+Thank you,
+Quality Assurance
+Wellness Forward Hospital
