@@ -5,6 +5,7 @@ import ComplaintForm from './components/ComplaintForm'
 import FileUpload from './components/FileUpload'
 import ComplaintList from './components/ComplaintList'
 import AICopilotPanel from './components/AICopilotPanel'
+import CAPAManager from './components/CAPAManager'
 
 export default function App() {
   const dispatch = useDispatch()
@@ -30,6 +31,7 @@ export default function App() {
         </div>
         <div style={styles.colWide}>
           <AICopilotPanel />
+          <CAPAManager />
         </div>
       </div>
     </div>

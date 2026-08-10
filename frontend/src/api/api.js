@@ -1,7 +1,9 @@
 import axios from 'axios'
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api'
+
 const client = axios.create({
-  baseURL: 'http://localhost:8000/api',
+  baseURL: API_BASE_URL,
 })
 
 export const fetchComplaints = () => client.get('/complaints').then(r => r.data)
@@ -23,4 +25,19 @@ export const createComplaintFromFile = (file) => {
 }
 
 export const updateComplaintStatus = (id, status) =>
-  client.patch(`/complaints/${id}/status`, null, { params: { status } }).then(r => r.data)
+  client.patch(`/complaints/${id}/status`, { status }).then(r => r.data)
+
+export const fetchCAPAActions = (complaintId) =>
+  client.get(`/complaints/${complaintId}/capa-actions`).then(r => r.data)
+
+export const createCAPAAction = (complaintId, payload) =>
+  client.post(`/complaints/${complaintId}/capa-actions`, payload).then(r => r.data)
+
+export const updateCAPAAction = (complaintId, actionId, payload) =>
+  client.patch(`/complaints/${complaintId}/capa-actions/${actionId}`, payload).then(r => r.data)
+
+export const deleteCAPAAction = (complaintId, actionId) =>
+  client.delete(`/complaints/${complaintId}/capa-actions/${actionId}`).then(r => r.data)
+
+export const generateCAPAActions = (complaintId) =>
+  client.post(`/complaints/${complaintId}/capa-actions/generate`).then(r => r.data)

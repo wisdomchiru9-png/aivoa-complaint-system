@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: aivoa-complaints-backend
+    runtime: python
+    region: oregon
+    plan: free
+    rootDir: backend
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    autoDeploy: false
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      - key: RENDER
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: aivoa_complaints
+          property: connectionString
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_PRIMARY_MODEL
+        value: "llama-3.1-8b-instant"
+      - key: GROQ_CONTEXT_MODEL
+        value: "llama-3.3-70b-versatile"
+databases:
+  - name: aivoa_complaints
+    databaseName: aivoa_complaints
+    user: aivoa
+    region: oregon
+    plan: free
+    ipAllowList: []

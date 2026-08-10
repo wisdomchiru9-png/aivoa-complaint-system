@@ -1,13 +1,49 @@
 # Python
 __pycache__/
 *.pyc
+*.pyo
 venv/
+env/
+ENV/
 .env
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Databases — NEVER commit
+*.db
+*.sqlite
+*.sqlite3
+backend/aivoa_complaints.db
 
 # Node
 node_modules/
 dist/
 .vite/
+.pnpm-store/
+
+# Vercel / deployment state (contains tokens)
+.vercel/
+.vercelignore
+.now
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
 
 # OS
 .DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Tmp
+/tmp/
+tmp/

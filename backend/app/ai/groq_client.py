@@ -9,11 +9,13 @@ Thin wrapper around the Groq API.
 import json
 import re
 
+import httpx
 from groq import Groq
 
 from app.config import settings
 
-_client = Groq(api_key=settings.groq_api_key)
+_http_client = httpx.Client()
+_client = Groq(api_key=settings.groq_api_key, http_client=_http_client)
 
 
 def _extract_json(text: str) -> dict:

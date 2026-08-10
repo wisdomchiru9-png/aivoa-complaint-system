@@ -119,38 +119,38 @@ def check_duplicate(state: ComplaintState) -> ComplaintState:
     return state
 
 
-def summarize(state: ComplaintState) -> ComplaintState:
+def summarize(state: ComplaintState) -> dict:
     system = "Summarize this pharmaceutical customer complaint in 2-3 concise sentences for a QA reviewer. Respond with plain text only, no JSON."
-    state["summary"] = call_groq(system, str(state.get("extracted_fields", {})), json_mode=False)
-    return state
+    summary = call_groq(system, str(state.get("extracted_fields", {})), json_mode=False)
+    return {"summary": summary}
 
 
-def root_cause(state: ComplaintState) -> ComplaintState:
+def root_cause(state: ComplaintState) -> dict:
     system = (
         "You are a pharmaceutical quality expert. Based on the complaint details, suggest the "
         "most likely root cause category (e.g. manufacturing deviation, packaging defect, "
         "storage/transport condition, raw material issue, labeling error) and a brief rationale. "
         "Respond with plain text only, 2-4 sentences, no JSON."
     )
-    state["root_cause_suggestion"] = call_groq(
+    suggestion = call_groq(
         system, str(state.get("extracted_fields", {})), use_context_model=True, json_mode=False
     )
-    return state
+    return {"root_cause_suggestion": suggestion}
 
 
-def capa_recommend(state: ComplaintState) -> ComplaintState:
+def capa_recommend(state: ComplaintState) -> dict:
     system = (
         "You are a pharmaceutical QA specialist. Suggest one Corrective Action and one "
         "Preventive Action for this complaint. Respond with plain text only, formatted as:\n"
         "Corrective: <...>\nPreventive: <...>"
     )
-    state["capa_recommendation"] = call_groq(
+    recommendation = call_groq(
         system, str(state.get("extracted_fields", {})), use_context_model=True, json_mode=False
     )
-    return state
+    return {"capa_recommendation": recommendation}
 
 
-def risk_classify(state: ComplaintState) -> ComplaintState:
+def risk_classify(state: ComplaintState) -> dict:
     system = (
         "You are a pharmaceutical risk assessment assistant. Classify the risk level of this "
         "complaint as one of: low, medium, high, critical (critical = adverse patient safety "
@@ -159,12 +159,14 @@ def risk_classify(state: ComplaintState) -> ComplaintState:
     )
     result = call_groq(system, str(state.get("extracted_fields", {})))
     if isinstance(result, dict) and not result.get("_parse_error"):
-        state["risk_level"] = result.get("risk_level", "medium")
-        state["risk_rationale"] = result.get("rationale", "")
-    else:
-        state["risk_level"] = "medium"
-        state["risk_rationale"] = "Unable to determine automatically; defaulted to medium for manual review."
-    return state
+        return {
+            "risk_level": result.get("risk_level", "medium"),
+            "risk_rationale": result.get("rationale", ""),
+        }
+    return {
+        "risk_level": "medium",
+        "risk_rationale": "Unable to determine automatically; defaulted to medium for manual review.",
+    }
 
 
 def aggregate(state: ComplaintState) -> ComplaintState:
@@ -192,13 +194,11 @@ def build_complaint_graph():
     graph.add_edge("extract_fields", "check_completeness")
     graph.add_edge("check_completeness", "check_duplicate")
 
-    # Fan-out
-    graph.add_edge("check_duplicate", "summarize")
-    graph.add_edge("check_duplicate", "root_cause")
-    graph.add_edge("check_duplicate", "capa_recommend")
-    graph.add_edge("check_duplicate", "risk_classify")
+    def fan_out(state):
+        return ["summarize", "root_cause", "capa_recommend", "risk_classify"]
 
-    # Fan-in
+    graph.add_conditional_edges("check_duplicate", fan_out)
+
     graph.add_edge("summarize", "aggregate")
     graph.add_edge("root_cause", "aggregate")
     graph.add_edge("capa_recommend", "aggregate")

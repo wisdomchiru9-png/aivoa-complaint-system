@@ -12,6 +12,40 @@ class ComplaintCreate(BaseModel):
     description: Optional[str] = None
 
 
+class ParseTextRequest(BaseModel):
+    """Used when the user pastes raw email text instead of uploading a file."""
+    raw_text: str
+
+
+class CAPAActionCreate(BaseModel):
+    action_type: str
+    description: str
+    owner: Optional[str] = None
+    due_date: Optional[datetime] = None
+    ai_generated: Optional[bool] = False
+
+
+class CAPAActionUpdate(BaseModel):
+    action_type: Optional[str] = None
+    description: Optional[str] = None
+    owner: Optional[str] = None
+    due_date: Optional[datetime] = None
+    status: Optional[str] = None
+
+
+class CAPAActionOut(BaseModel):
+    id: str
+    action_type: str
+    description: str
+    owner: Optional[str]
+    due_date: Optional[datetime]
+    ai_generated: bool
+    status: str
+
+    class Config:
+        from_attributes = True
+
+
 class ComplaintOut(BaseModel):
     id: str
     complaint_number: Optional[str]
@@ -35,23 +69,7 @@ class ComplaintOut(BaseModel):
     duplicate_of_complaint_id: Optional[str] = None
     duplicate_confidence: Optional[float] = None
 
-    class Config:
-        from_attributes = True
-
-
-class ParseTextRequest(BaseModel):
-    """Used when the user pastes raw email text instead of uploading a file."""
-    raw_text: str
-
-
-class CAPAActionOut(BaseModel):
-    id: str
-    action_type: str
-    description: str
-    owner: Optional[str]
-    due_date: Optional[datetime]
-    ai_generated: bool
-    status: str
+    capa_actions: List[CAPAActionOut] = []
 
     class Config:
         from_attributes = True
